@@ -1,4 +1,6 @@
-const API_URL = 'http://localhost:3001/leaderboard'
+const API_URL =
+  import.meta.env.VITE_LEADERBOARD_URL ||
+  'https://geoquiz-drdr.onrender.com/leaderboard'
 
 export async function getLeaderboard() {
   const response = await fetch(API_URL)
