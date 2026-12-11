@@ -403,4 +403,5 @@ platform Vercel i Render.
 
 ## Autor
 
-Projekt edukacyjny wykonany w 2026 roku.
+Maciej Fałek
+
