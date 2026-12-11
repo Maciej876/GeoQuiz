@@ -1,16 +1,18 @@
 import { getContinent } from '../utils/continents'
+import { getPolishCapital } from '../utils/capitals'
 
 const API_URL = 'https://countries.dev/countries'
 
-const regionNames = new Intl.DisplayNames(['pl'], {
-  type: 'region'
-})
+const regionNames = new Intl.DisplayNames(
+  ['pl'],
+  { type: 'region' }
+)
 
 export async function getCountries() {
   const response = await fetch(API_URL)
 
   if (!response.ok) {
-    throw new Error('Nie udało się pobrać danych.')
+    throw new Error('Nie udało się pobrać danych państw.')
   }
 
   const data = await response.json()
@@ -20,12 +22,19 @@ export async function getCountries() {
   }
 
   return data
-    .filter(country => country.capital && country.alpha2Code)
+    .filter(country => country.independent === true)
     .map(country => ({
       id: country.alpha2Code,
+
       name: regionNames.of(country.alpha2Code),
-      capital: country.capital,
+
+      capital: getPolishCapital(
+        country.alpha2Code,
+        country.capital
+      ),
+
       flag: `https://flagcdn.com/${country.alpha2Code.toLowerCase()}.svg`,
+
       continent: getContinent(country)
     }))
     .filter(country => country.continent !== null)
