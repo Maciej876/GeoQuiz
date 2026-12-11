@@ -62,6 +62,47 @@ https://geo-quiz-rose.vercel.app/
 | Vercel | Hosting frontendu aplikacji. |
 | Render | Hosting backendu rankingu. |
 
+## Instalacja i uruchomienie
+
+### Wymagania
+
+- Node.js
+- npm
+- Git (opcjonalnie, do pobrania repozytorium)
+
+### Instalacja zależności
+
+Po pobraniu projektu należy otworzyć jego główny katalog
+w terminalu i wykonać polecenie:
+
+```bash
+npm install
+```
+
+### Uruchomienie aplikacji
+
+```bash
+npm run dev
+```
+
+Aplikacja będzie domyślnie dostępna pod adresem:
+
+http://localhost:5173
+
+### Kompilacja produkcyjna
+
+```bash
+npm run build
+```
+
+Gotowe pliki zostaną zapisane w katalogu `dist`.
+
+### Sprawdzenie jakości kodu
+
+```bash
+npm run lint
+```
+
 ## Konfiguracja API
 
 Aplikacja wykorzystuje dwa interfejsy REST API
